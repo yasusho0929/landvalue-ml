@@ -63,6 +63,13 @@ LAND_SHAPE_PRICE_CSV = ROOT_DIR / "appendix" / "土地形状別_坪単価平均.
 STATION_USERS_CSV = ROOT_DIR / "appendix" / "駅の利用者.csv"
 
 
+UI_CSS = """
+.neon-blue-text {
+    color: #2fb6ff;
+}
+"""
+
+
 # 推論時に使うデフォルト特徴量（学習時カラムJSONがない場合の保険）
 LAND_FEATURE_FALLBACK = [
     "NEAREST_STATION",
@@ -617,7 +624,7 @@ RES = build_resources()
 
 
 def build_ui() -> gr.Blocks:
-    with gr.Blocks(title="土地・建物 価格予測") as demo:
+    with gr.Blocks(title="土地・建物 価格予測", css=UI_CSS) as demo:
         gr.Markdown("## 土地・建物 価格予測（Gradio）")
         if RES.startup_messages:
             gr.Markdown("\n".join(f"- ⚠️ {m}" for m in RES.startup_messages))
